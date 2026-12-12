@@ -13,6 +13,7 @@ jobs:
       - run: |
           unzip -q Liquid-Glass-Android-*.zip -d src
           cd src/*/
+          sed -i 's/com\.example\.liquidglass"/com.senesh.liquidglass"/' app/build.gradle.kts
           bash gradlew :app:assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
